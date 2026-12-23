@@ -1,0 +1,160 @@
+{
+  "clauses": [
+    {
+      "excerpt": "u = 2*n*(n+1)",
+      "id": "parameter",
+      "lean_fragment": "2 * (n : ℝ) * (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x = u/(u+1)",
+      "id": "base",
+      "lean_fragment": "foltzU n / (foltzU n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2*x^k/(1 + x^(2*k))",
+      "id": "concurrence",
+      "lean_fragment": "2 * foltzX n ^ k / (1 + foltzX n ^ (2 * k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least k",
+      "id": "least",
+      "lean_fragment": "IsLeast {k : ℕ | foltzC n k < 1 / 2} a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "< 1/2",
+      "id": "strict",
+      "lean_fragment": "foltzC n k < 1 / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "log(2+sqrt(3))",
+      "id": "logarithm",
+      "lean_fragment": "Real.log (2 + Real.sqrt 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N = 1 + 1/n",
+      "id": "index",
+      "lean_fragment": "let N : ℝ := 1 + 1 / (n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2*N/(N^2+1) = u/(u+1)",
+      "id": "ratio",
+      "lean_fragment": "2 * N / (N ^ 2 + 1) = foltzX n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "concurrence of the pair after k faces",
+      "id": "amplitude",
+      "lean_fragment": "2 * (2 * N / (N ^ 2 + 1)) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x^k < 2 - sqrt(3)",
+      "id": "power",
+      "lean_fragment": "foltzX n ^ k < 2 - Real.sqrt 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "equality is impossible",
+      "id": "equality",
+      "lean_fragment": "foltzC n k ≠ 1 / 2 ∧ foltzX n ^ k ≠ 2 - Real.sqrt 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "floor(log(2+sqrt(3))/log(1+1/u)) + 1",
+      "id": "exact",
+      "lean_fragment": "⌊foltzL / Real.log (1 + 1 / foltzU n)⌋₊ + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = least k",
+      "id": "minimum",
+      "lean_fragment": "foltzFirst n (foltzExact n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ceiling[Log[1 + 1/(2*n*(n + 1)), 2 + Sqrt[3]]]",
+      "id": "ceiling",
+      "lean_fragment": "⌈foltzL / Real.log (1 + 1 / foltzU n)⌉₊",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) ~ 2*log(2+sqrt(3))*n^2",
+      "id": "growth",
+      "lean_fragment": "Tendsto (fun n : ℕ => (foltzExact n : ℝ) / (2 * foltzL * (n : ℝ) ^ 2)) atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c0731c215fea4d20027b499b6940d816071e1827",
+  "reading": {
+    "en": {
+      "contribution": "The exact expression uses a logarithmic quotient. Its leading growth alone cannot determine the rounded threshold.",
+      "credit": "Scott M. Foltz gave the physical model, threshold, logarithmic quotient and asymptotic. Paolo Xausa supplied the equivalent ceiling expression in the Mathematica entry.",
+      "motivation": "How does preferential transmission through glass affect an initially maximally entangled photon pair?",
+      "statement": "For each integer $n\\ge1$, set $$u=2n(n+1),\\qquad x=\\frac{u}{u+1},\\qquad L=\\log(2+\\sqrt{3}).$$ For each integer $k\\ge0$, put $$C_n(k)=\\frac{2x^k}{1+x^{2k}}.$$ Let $a(n)$ be the least $k$ with $C_n(k)<1/2$.\n\nSet $N=1+1/n$. The amplitude ratio $2N/(N^2+1)$ equals $x$. For the transmitted state with relative amplitudes $1$ and $(2N/(N^2+1))^k$, twice their product divided by the sum of their squares equals $C_n(k)$.\n\nFor all $k\\ge0$, $C_n(k)<1/2$ is equivalent to $x^k<2-\\sqrt{3}$. Equality is impossible in either comparison.\n\nThe exact threshold is\n\n$$a(n)=\\left\\lfloor\\frac{L}{\\log(1+1/u)}\\right\\rfloor+1=\\left\\lceil\\frac{L}{\\log(1+1/u)}\\right\\rceil.$$\n\nAs $n\\to\\infty$, $a(n)\\sim 2L n^2$.",
+      "title": "Exact threshold and growth of Foltz’s concurrence sequence"
+    },
+    "zh": {
+      "contribution": "精确表达式使用两个对数的商。仅知道渐近主项还无法确定取整后的阈值。",
+      "credit": "Scott M. Foltz 给出了物理模型、阈值、对数商和渐近式。Paolo Xausa 的 Mathematica 程序给出了等价的向上取整表达式。",
+      "motivation": "玻璃界面对两种偏振的透射率不同，会怎样影响初始处于最大纠缠态的一对光子？",
+      "statement": "对每个整数 $n\\ge1$，令 $$u=2n(n+1),\\qquad x=\\frac{u}{u+1},\\qquad L=\\log(2+\\sqrt{3}).$$ 对每个整数 $k\\ge0$，记 $$C_n(k)=\\frac{2x^k}{1+x^{2k}}.$$ 令 $a(n)$ 为满足 $C_n(k)<1/2$ 的最小非负整数 $k$。\n\n令 $N=1+1/n$，则振幅比 $2N/(N^2+1)$ 等于 $x$。透射态的相对振幅为 $1$ 和 $(2N/(N^2+1))^k$ 时，振幅乘积的两倍除以振幅的平方和等于 $C_n(k)$。\n\n对所有 $k\\ge0$，$C_n(k)<1/2$ 等价于 $x^k<2-\\sqrt{3}$。两个比较中都不可能取等号。\n\n精确阈值为\n\n$$a(n)=\\left\\lfloor\\frac{L}{\\log(1+1/u)}\\right\\rfloor+1=\\left\\lceil\\frac{L}{\\log(1+1/u)}\\right\\rceil.$$\n\n当 $n\\to\\infty$ 时，$a(n)\\sim 2L n^2$。",
+      "title": "Foltz 共生度数列的精确阈值与增长率"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-161620-7051-FoltzConcurrenceThreshold",
+  "review_scope": {
+    "boundary_cases": "The optical law is assumed. The algebra concerns the transmitted pair. The comparison holds even at zero faces. The limit uses positive indices tending to infinity.",
+    "correspondence": {
+      "conclusion": "The amplitude identity, strict power criterion, impossibility of equality, two expressions for the least exponent and the asymptotic ratio.",
+      "correspondence": "The two amplitudes enter the concurrence as twice their product over their squared norm. The minimum uses the exact quotient. The asymptotic is a limit of the ratio to one. The optical law is assumed. The algebra concerns the transmitted pair. The comparison holds even at zero faces. The limit uses positive indices tending to infinity.",
+      "definitions": "Use natural logarithms and positive square roots. Start with the Bell state $(|HH\\rangle+|VV\\rangle)/\\sqrt{2}$. Model one photon passing through identical glass faces at Brewster’s angle. Assume unit transmission of the p component and intensity transmission $(2N/(N^2+1))^2$ of the s component. Use real nonnegative amplitudes conditional on transmission.",
+      "hypotheses": "Positive indices and every nonnegative number of faces.",
+      "reviewer": "site-review-9Ao-rHDFotnYV9-eW6eq7tmV6Y_KQtXuWeocFhz_ops",
+      "scope": "The optical law is assumed. The algebra concerns the transmitted pair. The comparison holds even at zero faces. The limit uses positive indices tending to infinity.",
+      "source_statement": "For each integer $n\\ge1$, set $$u=2n(n+1),\\qquad x=\\frac{u}{u+1},\\qquad L=\\log(2+\\sqrt{3}).$$ For each integer $k\\ge0$, put $$C_n(k)=\\frac{2x^k}{1+x^{2k}}.$$ Let $a(n)$ be the least $k$ with $C_n(k)<1/2$.\n\nSet $N=1+1/n$. The amplitude ratio $2N/(N^2+1)$ equals $x$. For the transmitted state with relative amplitudes $1$ and $(2N/(N^2+1))^k$, twice their product divided by the sum of their squares equals $C_n(k)$.\n\nFor all $k\\ge0$, $C_n(k)<1/2$ is equivalent to $x^k<2-\\sqrt{3}$. Equality is impossible in either comparison.\n\nThe exact threshold is\n\n$$a(n)=\\left\\lfloor\\frac{L}{\\log(1+1/u)}\\right\\rfloor+1=\\left\\lceil\\frac{L}{\\log(1+1/u)}\\right\\rceil.$$\n\nAs $n\\to\\infty$, $a(n)\\sim 2L n^2$."
+    },
+    "dependencies": "Natural exponents, real powers, logarithms, the square root, integer parts, finite lists and limits as appropriate to this target.",
+    "domains": "Use natural logarithms and positive square roots. Start with the Bell state $(|HH\\rangle+|VV\\rangle)/\\sqrt{2}$. Model one photon passing through identical glass faces at Brewster’s angle. Assume unit transmission of the p component and intensity transmission $(2N/(N^2+1))^2$ of the s component. Use real nonnegative amplitudes conditional on transmission.",
+    "nonvacuity": "At zero faces the concurrence is one. For positive indices the amplitude ratio lies strictly between zero and one.",
+    "preparer": "site-publication-c0731c215fea4d20027b499b6940d816071e1827",
+    "reviewer": "site-review-9Ao-rHDFotnYV9-eW6eq7tmV6Y_KQtXuWeocFhz_ops",
+    "source_sha256": "6b9291a789f183ab549d7129269caf3e181a13f828fd2f67630815da209d40d2",
+    "target_digest": "4690a8a23a1e3be9d79c437091e3d380147d61d0f523a23ec7beb426f79116fd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott M. Foltz",
+      "Paolo Xausa"
+    ],
+    "locator": "OEIS A401168, revision fourteen, lines five through seven, nine, eleven and thirteen, physical model, strict threshold, exact formula, asymptotic and ceiling",
+    "path": "README.md",
+    "prior_credit": "Scott M. Foltz gave the physical model, threshold, logarithmic quotient and asymptotic. Paolo Xausa supplied the equivalent ceiling expression in the Mathematica entry.",
+    "revision": "c0731c215fea4d20027b499b6940d816071e1827",
+    "sha256": "6b9291a789f183ab549d7129269caf3e181a13f828fd2f67630815da209d40d2"
+  },
+  "source_digest": "6b9291a789f183ab549d7129269caf3e181a13f828fd2f67630815da209d40d2",
+  "sources": {
+    "README.md": {
+      "sha256": "6b9291a789f183ab549d7129269caf3e181a13f828fd2f67630815da209d40d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\n\nnoncomputable def foltzU (n : ℕ) : ℝ := 2 * (n : ℝ) * (n + 1)\n\nnoncomputable def foltzX (n : ℕ) : ℝ := foltzU n / (foltzU n + 1)\n\nnoncomputable def foltzC (n k : ℕ) : ℝ :=\n  2 * foltzX n ^ k / (1 + foltzX n ^ (2 * k))\n\ndef foltzFirst (n a : ℕ) : Prop :=\n  IsLeast {k : ℕ | foltzC n k < 1 / 2} a\n\nnoncomputable def foltzL : ℝ := Real.log (2 + Real.sqrt 3)\n\nnoncomputable def foltzExact (n : ℕ) : ℕ :=\n  ⌊foltzL / Real.log (1 + 1 / foltzU n)⌋₊ + 1\n\nopen Filter\nopen scoped Topology\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 0 < n →\n    (let N : ℝ := 1 + 1 / (n : ℝ)\n     2 * N / (N ^ 2 + 1) = foltzX n ∧\n     (∀ k : ℕ,\n       (foltzC n k < 1 / 2 ↔ foltzX n ^ k < 2 - Real.sqrt 3) ∧\n       foltzC n k ≠ 1 / 2 ∧ foltzX n ^ k ≠ 2 - Real.sqrt 3 ∧\n       2 * (2 * N / (N ^ 2 + 1)) ^ k / (1 + (2 * N / (N ^ 2 + 1)) ^ (2 * k)) = foltzC n k) ∧\n     foltzFirst n (foltzExact n) ∧\n     foltzExact n = ⌈foltzL / Real.log (1 + 1 / foltzU n)⌉₊)) ∧\n  Tendsto (fun n : ℕ => (foltzExact n : ℝ) / (2 * foltzL * (n : ℝ) ^ 2)) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "4690a8a23a1e3be9d79c437091e3d380147d61d0f523a23ec7beb426f79116fd"
+  },
+  "target_id": "proposition"
+}
