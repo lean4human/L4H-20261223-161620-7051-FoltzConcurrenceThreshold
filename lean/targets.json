@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-161620-7051-FoltzConcurrenceThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "4690a8a23a1e3be9d79c437091e3d380147d61d0f523a23ec7beb426f79116fd",
+      "source": {
+        "revision": "c0731c215fea4d20027b499b6940d816071e1827",
+        "path": "README.md",
+        "sha256": "6b9291a789f183ab549d7129269caf3e181a13f828fd2f67630815da209d40d2",
+        "authors": [
+          "Scott M. Foltz",
+          "Paolo Xausa"
+        ],
+        "locator": "OEIS A401168, revision fourteen, lines five through seven, nine, eleven and thirteen, physical model, strict threshold, exact formula, asymptotic and ceiling",
+        "prior_credit": "Scott M. Foltz gave the physical model, threshold, logarithmic quotient and asymptotic. Paolo Xausa supplied the equivalent ceiling expression in the Mathematica entry."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge1$, set $$u=2n(n+1),\\qquad x=\\frac{u}{u+1},\\qquad L=\\log(2+\\sqrt{3}).$$ For each integer $k\\ge0$, put $$C_n(k)=\\frac{2x^k}{1+x^{2k}}.$$ Let $a(n)$ be the least $k$ with $C_n(k)<1/2$.\n\nSet $N=1+1/n$. The amplitude ratio $2N/(N^2+1)$ equals $x$. For the transmitted state with relative amplitudes $1$ and $(2N/(N^2+1))^k$, twice their product divided by the sum of their squares equals $C_n(k)$.\n\nFor all $k\\ge0$, $C_n(k)<1/2$ is equivalent to $x^k<2-\\sqrt{3}$. Equality is impossible in either comparison.\n\nThe exact threshold is\n\n$$a(n)=\\left\\lfloor\\frac{L}{\\log(1+1/u)}\\right\\rfloor+1=\\left\\lceil\\frac{L}{\\log(1+1/u)}\\right\\rceil.$$\n\nAs $n\\to\\infty$, $a(n)\\sim 2L n^2$.",
+          "title": "Exact threshold and growth of Foltz’s concurrence sequence",
+          "value": "The exact expression uses a logarithmic quotient. Its leading growth alone cannot determine the rounded threshold."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge1$，令 $$u=2n(n+1),\\qquad x=\\frac{u}{u+1},\\qquad L=\\log(2+\\sqrt{3}).$$ 对每个整数 $k\\ge0$，记 $$C_n(k)=\\frac{2x^k}{1+x^{2k}}.$$ 令 $a(n)$ 为满足 $C_n(k)<1/2$ 的最小非负整数 $k$。\n\n令 $N=1+1/n$，则振幅比 $2N/(N^2+1)$ 等于 $x$。透射态的相对振幅为 $1$ 和 $(2N/(N^2+1))^k$ 时，振幅乘积的两倍除以振幅的平方和等于 $C_n(k)$。\n\n对所有 $k\\ge0$，$C_n(k)<1/2$ 等价于 $x^k<2-\\sqrt{3}$。两个比较中都不可能取等号。\n\n精确阈值为\n\n$$a(n)=\\left\\lfloor\\frac{L}{\\log(1+1/u)}\\right\\rfloor+1=\\left\\lceil\\frac{L}{\\log(1+1/u)}\\right\\rceil.$$\n\n当 $n\\to\\infty$ 时，$a(n)\\sim 2L n^2$。",
+          "title": "Foltz 共生度数列的精确阈值与增长率",
+          "value": "精确表达式使用两个对数的商。仅知道渐近主项还无法确定取整后的阈值。"
+        }
+      }
+    }
+  }
 }
