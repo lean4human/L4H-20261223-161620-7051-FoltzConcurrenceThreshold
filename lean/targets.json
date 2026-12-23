@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "4690a8a23a1e3be9d79c437091e3d380147d61d0f523a23ec7beb426f79116fd",
-      "source": {
-        "revision": "c0731c215fea4d20027b499b6940d816071e1827",
-        "path": "README.md",
-        "sha256": "6b9291a789f183ab549d7129269caf3e181a13f828fd2f67630815da209d40d2",
-        "authors": [
-          "Scott M. Foltz",
-          "Paolo Xausa"
-        ],
-        "locator": "OEIS A401168, revision fourteen, lines five through seven, nine, eleven and thirteen, physical model, strict threshold, exact formula, asymptotic and ceiling",
-        "prior_credit": "Scott M. Foltz gave the physical model, threshold, logarithmic quotient and asymptotic. Paolo Xausa supplied the equivalent ceiling expression in the Mathematica entry."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $n\\ge1$, set $$u=2n(n+1),\\qquad x=\\frac{u}{u+1},\\qquad L=\\log(2+\\sqrt{3}).$$ For each integer $k\\ge0$, put $$C_n(k)=\\frac{2x^k}{1+x^{2k}}.$$ Let $a(n)$ be the least $k$ with $C_n(k)<1/2$.\n\nSet $N=1+1/n$. The amplitude ratio $2N/(N^2+1)$ equals $x$. For the transmitted state with relative amplitudes $1$ and $(2N/(N^2+1))^k$, twice their product divided by the sum of their squares equals $C_n(k)$.\n\nFor all $k\\ge0$, $C_n(k)<1/2$ is equivalent to $x^k<2-\\sqrt{3}$. Equality is impossible in either comparison.\n\nThe exact threshold is\n\n$$a(n)=\\left\\lfloor\\frac{L}{\\log(1+1/u)}\\right\\rfloor+1=\\left\\lceil\\frac{L}{\\log(1+1/u)}\\right\\rceil.$$\n\nAs $n\\to\\infty$, $a(n)\\sim 2L n^2$.",
@@ -36,7 +23,44 @@
           "title": "Foltz 共生度数列的精确阈值与增长率",
           "value": "精确表达式使用两个对数的商。仅知道渐近主项还无法确定取整后的阈值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The optical law is assumed. The algebra concerns the transmitted pair. The comparison holds even at zero faces. The limit uses positive indices tending to infinity.",
+        "correspondence": {
+          "conclusion": "The amplitude identity, strict power criterion, impossibility of equality, two expressions for the least exponent and the asymptotic ratio.",
+          "correspondence": "The two amplitudes enter the concurrence as twice their product over their squared norm. The minimum uses the exact quotient. The asymptotic is a limit of the ratio to one. The optical law is assumed. The algebra concerns the transmitted pair. The comparison holds even at zero faces. The limit uses positive indices tending to infinity.",
+          "definitions": "Use natural logarithms and positive square roots. Start with the Bell state $(|HH\\rangle+|VV\\rangle)/\\sqrt{2}$. Model one photon passing through identical glass faces at Brewster’s angle. Assume unit transmission of the p component and intensity transmission $(2N/(N^2+1))^2$ of the s component. Use real nonnegative amplitudes conditional on transmission.",
+          "hypotheses": "Positive indices and every nonnegative number of faces.",
+          "reviewer": "site-review-9Ao-rHDFotnYV9-eW6eq7tmV6Y_KQtXuWeocFhz_ops",
+          "scope": "The optical law is assumed. The algebra concerns the transmitted pair. The comparison holds even at zero faces. The limit uses positive indices tending to infinity.",
+          "source_statement": "For each integer $n\\ge1$, set $$u=2n(n+1),\\qquad x=\\frac{u}{u+1},\\qquad L=\\log(2+\\sqrt{3}).$$ For each integer $k\\ge0$, put $$C_n(k)=\\frac{2x^k}{1+x^{2k}}.$$ Let $a(n)$ be the least $k$ with $C_n(k)<1/2$.\n\nSet $N=1+1/n$. The amplitude ratio $2N/(N^2+1)$ equals $x$. For the transmitted state with relative amplitudes $1$ and $(2N/(N^2+1))^k$, twice their product divided by the sum of their squares equals $C_n(k)$.\n\nFor all $k\\ge0$, $C_n(k)<1/2$ is equivalent to $x^k<2-\\sqrt{3}$. Equality is impossible in either comparison.\n\nThe exact threshold is\n\n$$a(n)=\\left\\lfloor\\frac{L}{\\log(1+1/u)}\\right\\rfloor+1=\\left\\lceil\\frac{L}{\\log(1+1/u)}\\right\\rceil.$$\n\nAs $n\\to\\infty$, $a(n)\\sim 2L n^2$."
+        },
+        "dependencies": "Natural exponents, real powers, logarithms, the square root, integer parts, finite lists and limits as appropriate to this target.",
+        "domains": "Use natural logarithms and positive square roots. Start with the Bell state $(|HH\\rangle+|VV\\rangle)/\\sqrt{2}$. Model one photon passing through identical glass faces at Brewster’s angle. Assume unit transmission of the p component and intensity transmission $(2N/(N^2+1))^2$ of the s component. Use real nonnegative amplitudes conditional on transmission.",
+        "evidence": {
+          "audit_sha256": "1b362766fe60d037ec407a2c0a7c9e7cbe7b0a021422df657d6d6b5ee36cdf2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c2ae99a5b075bded35048cc89a58f1a308f76a75d5527c5c03569d7a24bc79f5"
+        },
+        "nonvacuity": "At zero faces the concurrence is one. For positive indices the amplitude ratio lies strictly between zero and one.",
+        "preparer": "site-publication-c0731c215fea4d20027b499b6940d816071e1827",
+        "reviewer": "site-review-9Ao-rHDFotnYV9-eW6eq7tmV6Y_KQtXuWeocFhz_ops",
+        "source_sha256": "6b9291a789f183ab549d7129269caf3e181a13f828fd2f67630815da209d40d2",
+        "target_digest": "4690a8a23a1e3be9d79c437091e3d380147d61d0f523a23ec7beb426f79116fd"
+      },
+      "source": {
+        "authors": [
+          "Scott M. Foltz",
+          "Paolo Xausa"
+        ],
+        "locator": "OEIS A401168, revision fourteen, lines five through seven, nine, eleven and thirteen, physical model, strict threshold, exact formula, asymptotic and ceiling",
+        "path": "README.md",
+        "prior_credit": "Scott M. Foltz gave the physical model, threshold, logarithmic quotient and asymptotic. Paolo Xausa supplied the equivalent ceiling expression in the Mathematica entry.",
+        "revision": "c0731c215fea4d20027b499b6940d816071e1827",
+        "sha256": "6b9291a789f183ab549d7129269caf3e181a13f828fd2f67630815da209d40d2"
+      },
+      "state": "ready",
+      "target_digest": "4690a8a23a1e3be9d79c437091e3d380147d61d0f523a23ec7beb426f79116fd"
     }
   }
 }
